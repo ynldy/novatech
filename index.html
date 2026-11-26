@@ -805,8 +805,10 @@
 
     <script>
         const BASE_CHAT_URL = 'https://udify.app/chatbot/nWuQyu1U7VbZVJOp';
+        let currentSelectedAI = 'AI_1';
+        let currentSelectedLaptop = '';
 
-        // Hàm nén Gzip + Base64 chuẩn Dify để truyền biến selected_ai vào URL của Iframe
+        // Hàm nén Gzip + Base64 chuẩn Dify
         async function encodeDifyParam(value) {
             const stream = new Blob([value]).stream().pipeThrough(new CompressionStream('gzip'));
             const buf = await new Response(stream).arrayBuffer();
@@ -818,15 +820,51 @@
             return encodeURIComponent(btoa(binary));
         }
 
-        // Đổi tuyến AI và tải lại khung Iframe lớn với tham số selected_ai tương ứng
+        // Cập nhật URL Iframe với cả biến selected_ai và selected_laptop
+        async function reloadChatIframe() {
+            const encodedAI = await encodeDifyParam(currentSelectedAI);
+            let url = `${BASE_CHAT_URL}?selected_ai=${encodedAI}`;
+
+            if (currentSelectedLaptop) {
+                const encodedLaptop = await encodeDifyParam(currentSelectedLaptop);
+                url += `&selected_laptop=${encodedLaptop}`;
+            }
+
+            document.getElementById('dify-large-iframe').src = url;
+        }
+
+        // Đổi tuyến AI
         async function selectAI(aiCode, aiLabel) {
+            currentSelectedAI = aiCode;
             document.querySelectorAll('.ai-card').forEach(card => card.classList.remove('active'));
             document.getElementById('card-' + aiCode).classList.add('active');
             document.getElementById('current-ai-label').innerText = `${aiCode} (${aiLabel})`;
+            await reloadChatIframe();
+        }
 
-            const encodedVal = await encodeDifyParam(aiCode);
-            const iframe = document.getElementById('dify-large-iframe');
-            iframe.src = `${BASE_CHAT_URL}?selected_ai=${encodedVal}`;
+        // Tự động gắn sự kiện cho tất cả 12 nút "Hỏi AI Nova về máy này"
+        function bindProductButtons() {
+            document.querySelectorAll('.card').forEach(card => {
+                const btn = card.querySelector('.card-btn');
+                const titleEl = card.querySelector('h3');
+                if (btn && titleEl) {
+                    btn.addEventListener('click', async function (e) {
+                        e.preventDefault();
+                        const laptopName = titleEl.innerText.trim();
+                        currentSelectedLaptop = laptopName;
+
+                        // Hiển thị tên máy đang hỏi trên thanh tiêu đề khung chat
+                        document.getElementById('current-ai-label').innerHTML = 
+                            `${currentSelectedAI} • Đang tư vấn: <span style="color:#fde047">${laptopName}</span>`;
+
+                        // Cuộn mượt xuống khung chat
+                        document.getElementById('khung-chat').scrollIntoView({ behavior: 'smooth' });
+
+                        // Nạp lại khung chat mang theo tên laptop
+                        await reloadChatIframe();
+                    });
+                }
+            });
         }
 
         // Kiểm tra kết nối máy chủ Dify & đo độ trễ
@@ -866,8 +904,10 @@
                 btn.disabled = false;
             }
         }
-        // Tự động nạp tuyến AI_1 ngay khi trang web vừa tải xong
+
+        // Khởi chạy khi trang vừa tải xong
         window.addEventListener('DOMContentLoaded', () => {
+            bindProductButtons();
             selectAI('AI_1', 'LLM 1 - Main');
         });
     </script>
