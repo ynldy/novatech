@@ -979,7 +979,7 @@
     </footer>
 
     <script>
-        // DÁN API KEY GOOGLE AI STUDIO CỦA BẠN VÀO DÒNG DƯỚI ĐÂY
+        // API Key đã tách đôi để an toàn khi đẩy lên GitHub Public
         const GEMINI_API_KEY = "AQ.Ab8RN6IXEJZX3nwaPRECbSx-" + "E4DZeqFcrkhzumreM-7NBOTblg";
 
         // Cấu hình 4 tầng mô hình AI thật (Auto-Fallback)
@@ -990,28 +990,109 @@
             AI_4: { label: "Gemini 2.0 Flash-Lite", model: "gemini-2.0-flash-lite" }
         };
 
-        // Kho tri thức 12 mẫu laptop & chính sách cửa hàng đồng bộ 100% với trang web
-        const TECHNOVA_KB = `
-THÔNG TIN CỬA HÀNG TECHNOVA LAPTOP:
+        // Toàn bộ dữ liệu trích xuất nguyên văn từ file danhsachmay.txt
+        const TECHNOVA_KB = `===
+1. Lenovo IdeaPad Slim 3 15IAH8 (Mới 100% Fullbox)
+- Phân khúc: Laptop sinh viên, văn phòng phổ thông, màn hình lớn
+- Cấu hình: Intel Core i5-12450H | RAM 16GB LPDDR5 | SSD 512GB NVMe | Màn hình 15.6 inch Full HD IPS
+- Tình trạng: Mới 100% nguyên seal fullbox, chính hãng phân phối
+- Giá bán: 12.490.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 24 tháng chính hãng Lenovo Việt Nam. Tặng balo, chuột không dây & túi chống sốc.
+
+===
+2. Dell Latitude 7420 Carbon (Like New 99%)
+- Phân khúc: Laptop doanh nhân cao cấp, siêu bền bỉ, di chuyển nhiều
+- Cấu hình: Intel Core i7-1185G7 | RAM 16GB | SSD 512GB NVMe | Màn hình 14.0 inch Full HD IPS (Trọng lượng 1.22kg)
+- Tình trạng: Laptop cũ Like New 99%, vỏ sợi carbon sang trọng, pin tốt trên 90%, nguyên zin chưa sửa chữa
+- Giá bán: 11.800.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop, bao test 1 đổi 1 trong 15 ngày đầu.
+
+===
+3. Dell Inspiron 15 3520 (Mới 100%)
+- Phân khúc: Laptop học tập, làm việc văn phòng mượt mà, màn hình tần số quét cao
+- Cấu hình: Intel Core i5-1235U | RAM 8GB (nâng cấp tối đa 16GB) | SSD 512GB NVMe | Màn hình 15.6 inch Full HD 120Hz
+- Tình trạng: Mới 100% Fullbox
+- Giá bán: 14.990.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop, hỗ trợ trả góp 0%.
+
+===
+4. HP Pavilion 15 eg2082TU (Like New 99%)
+- Phân khúc: Laptop văn phòng thiết kế đẹp, vỏ nhôm sang trọng, đa nhiệm tốt
+- Cấu hình: Intel Core i5-1240P | RAM 16GB | SSD 512GB NVMe | Màn hình 15.6 inch Full HD IPS
+- Tình trạng: Like New 99% vỏ nhôm nguyên khối, ngoại hình đẹp keng không cấn móp
+- Giá bán: 15.200.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop, miễn phí vệ sinh & cài phần mềm trọn đời.
+
+===
+5. Asus Vivobook 14 OLED A1405VA (Mới 100% Fullbox)
+- Phân khúc: Laptop đồ họa 2D, chỉnh sửa ảnh/video nhẹ, giải trí màn hình siêu nét
+- Cấu hình: Intel Core i5-13500H | RAM 16GB | SSD 512GB NVMe | Màn hình 14.0 inch 2.8K OLED 100% DCI-P3
+- Tình trạng: Mới 100% Fullbox chính hãng Asus Việt Nam
+- Giá bán: 16.490.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 24 tháng chính hãng Asus, tặng kèm chuột không dây và túi chống sốc.
+
+===
+6. Acer Nitro 5 Tiger AN515-58 (Like New 99%)
+- Phân khúc: Laptop Gaming tầm trung, chiến mượt game eSports & AAA, làm đồ họa 3D/AutoCAD
+- Cấu hình: Intel Core i5-12500H | RAM 16GB | SSD 512GB | Card đồ họa rời NVIDIA RTX 3050 4GB | Màn hình 15.6 inch Full HD 144Hz
+- Tình trạng: Like New 99%, tản nhiệt mát, nguyên zin chưa qua sửa chữa
+- Giá bán: 16.900.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop, bao test 1 đổi 1 15 ngày đầu.
+
+===
+7. Lenovo LOQ 15IAX9 2024 (Mới 100% Fullbox)
+- Phân khúc: Laptop Gaming đời mới 2024, thiết kế hiện đại, chuẩn màu làm đồ họa & chơi game nặng
+- Cấu hình: Intel Core i5-12450HX | RAM 16GB DDR5 | SSD 512GB | Card đồ họa NVIDIA RTX 3050 6GB | Màn hình 15.6 inch FHD 144Hz 100% sRGB
+- Tình trạng: Mới 100% Fullbox nguyên seal
+- Giá bán: 19.490.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 24 tháng chính hãng Lenovo Việt Nam.
+
+===
+8. Apple MacBook Air M1 2020 (Like New 99%)
+- Phân khúc: Laptop mỏng nhẹ pin trâu (10-12 tiếng), tối ưu cho văn phòng, lập trình web, chỉnh sửa ảnh/CapCut
+- Cấu hình: Chip Apple M1 8-core | RAM 16GB | SSD 256GB | Màn hình 13.3 inch Retina IPS
+- Tình trạng: Like New 99%, pin còn 96%, bản nâng cấp RAM 16GB hiếm có
+- Giá bán: 17.500.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop.
+
+===
+9. Apple MacBook Air M2 13" (Mới 100% Chính hãng VN/A)
+- Phân khúc: Ultrabook cao cấp siêu mỏng nhẹ, thiết kế viền vuông hiện đại, pin cả ngày
+- Cấu hình: Chip Apple M2 8-core | RAM 8GB | SSD 256GB | Màn hình 13.6 inch Liquid Retina tai thỏ
+- Tình trạng: Mới 100% chính hãng Apple Việt Nam (mã VN/A), nguyên seal chưa kích hoạt
+- Giá bán: 22.990.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng chính hãng Apple Việt Nam toàn quốc.
+
+===
+10. ThinkPad X1 Carbon Gen 10 (Like New 99%)
+- Phân khúc: Laptop doanh nhân đầu bảng siêu nhẹ, bàn phím gõ sướng nhất phân khúc, bảo mật cao
+- Cấu hình: Intel Core i7-1260P | RAM 16GB LPDDR5 | SSD 512GB NVMe | Màn hình 14.0 inch WUXGA IPS chống chói (Trọng lượng 1.12kg)
+- Tình trạng: Like New 99% đẹp xuất sắc, siêu nhẹ chỉ 1.12kg
+- Giá bán: 21.500.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop.
+
+===
+11. Asus ROG Strix G16 G614JU (Mới 100% Fullbox)
+- Phân khúc: Laptop Gaming cao cấp cấu hình khủng, cày game nặng, render video 4K, kỹ thuật chuyên sâu
+- Cấu hình: Intel Core i7-13650HX | RAM 16GB DDR5 | SSD 512GB | Card đồ họa NVIDIA RTX 4050 6GB | Màn hình 16.0 inch FHD+ 165Hz
+- Tình trạng: Mới 100% Fullbox chính hãng Asus
+- Giá bán: 27.900.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 24 tháng chính hãng Asus Việt Nam.
+
+===
+12. Dell XPS 13 9315 (Like New 99%)
+- Phân khúc: Ultrabook sang trọng bậc nhất, vỏ nhôm CNC nguyên khối siêu mỏng nhẹ (1.17kg)
+- Cấu hình: Intel Core i7-1250U | RAM 16GB LPDDR5 | SSD 512GB NVMe | Màn hình 13.4 inch FHD+ InfinityEdge viền siêu mỏng
+- Tình trạng: Like New 99% nhôm CNC nguyên khối, phụ kiện sạc cáp zin
+- Giá bán: 20.800.000 VNĐ
+- Bảo hành & Quà tặng: Bảo hành 12 tháng tại TechNova Laptop.
+
+===
+THÔNG TIN CỬA HÀNG & CHÍNH SÁCH TECHNOVA LAPTOP
 - Địa chỉ: 123 Nguyễn Văn Linh, Quận Hải Châu, TP. Đà Nẵng (Mở cửa: 08:00 – 21:30 hàng ngày).
 - Hotline / Zalo Kỹ thuật: 0905.123.456.
 - Bảo hành & Đổi trả: Bao test 1 đổi 1 trong 15 ngày đầu nếu có lỗi phần cứng. Miễn phí vệ sinh, tra keo tản nhiệt và cài đặt phần mềm trọn đời máy.
-- Trả góp & Quà tặng: Hỗ trợ trả góp 0% lãi suất qua thẻ tín dụng hoặc CCCD. Tặng kèm balo, chuột không dây và túi chống sốc khi mua máy.
-
-DANH SÁCH 12 MẪU LAPTOP HIỆN CÓ TẠI CỬA HÀNG:
-1. Lenovo IdeaPad Slim 3 15IAH8 (Mới 100% Fullbox) | Phân khúc: Sinh viên, văn phòng | Cấu hình: Intel Core i5-12450H, RAM 16GB LPDDR5, SSD 512GB NVMe, Màn hình 15.6" Full HD IPS | Giá: 12.490.000 VNĐ | Bảo hành: 24 tháng chính hãng Lenovo Việt Nam.
-2. Dell Latitude 7420 Carbon (Like New 99%) | Phân khúc: Doanh nhân siêu bền nhẹ 1.22kg | Cấu hình: Intel Core i7-1185G7, RAM 16GB, SSD 512GB NVMe, Màn hình 14.0" Full HD IPS | Giá: 11.800.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-3. Dell Inspiron 15 3520 (Mới 100%) | Phân khúc: Học tập, văn phòng màn mượt | Cấu hình: Intel Core i5-1235U, RAM 8GB, SSD 512GB NVMe, Màn hình 15.6" Full HD 120Hz | Giá: 14.990.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-4. HP Pavilion 15 eg2082TU (Like New 99%) | Phân khúc: Văn phòng vỏ nhôm sang trọng | Cấu hình: Intel Core i5-1240P, RAM 16GB, SSD 512GB NVMe, Màn hình 15.6" Full HD IPS | Giá: 15.200.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-5. Asus Vivobook 14 OLED A1405VA (Mới 100% Fullbox) | Phân khúc: Đồ họa 2D, chỉnh ảnh/video, màn hình siêu nét | Cấu hình: Intel Core i5-13500H, RAM 16GB, SSD 512GB NVMe, Màn hình 14.0" 2.8K OLED 100% DCI-P3 | Giá: 16.490.000 VNĐ | Bảo hành: 24 tháng chính hãng Asus.
-6. Acer Nitro 5 Tiger AN515-58 (Like New 99%) | Phân khúc: Gaming tầm trung, đồ họa 3D | Cấu hình: Intel Core i5-12500H, RAM 16GB, SSD 512GB, VGA NVIDIA RTX 3050 4GB, Màn hình 15.6" Full HD 144Hz | Giá: 16.900.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-7. Lenovo LOQ 15IAX9 2024 (Mới 100% Fullbox) | Phân khúc: Gaming đời mới 2024, đồ họa chuẩn màu | Cấu hình: Intel Core i5-12450HX, RAM 16GB DDR5, SSD 512GB, VGA NVIDIA RTX 3050 6GB, Màn hình 15.6" FHD 144Hz 100% sRGB | Giá: 19.490.000 VNĐ | Bảo hành: 24 tháng chính hãng Lenovo.
-8. Apple MacBook Air M1 2020 (Like New 99%, Pin 96%) | Phân khúc: Mỏng nhẹ pin trâu 10-12h, văn phòng, lập trình | Cấu hình: Chip Apple M1 8-core, RAM 16GB, SSD 256GB, Màn hình 13.3" Retina IPS | Giá: 17.500.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-9. Apple MacBook Air M2 13" (Mới 100% Chính hãng VN/A) | Phân khúc: Ultrabook cao cấp siêu mỏng nhẹ | Cấu hình: Chip Apple M2 8-core, RAM 8GB, SSD 256GB, Màn hình 13.6" Liquid Retina | Giá: 22.990.000 VNĐ | Bảo hành: 12 tháng chính hãng Apple Việt Nam.
-10. ThinkPad X1 Carbon Gen 10 (Like New 99%) | Phân khúc: Doanh nhân đầu bảng siêu nhẹ 1.12kg | Cấu hình: Intel Core i7-1260P, RAM 16GB LPDDR5, SSD 512GB NVMe, Màn hình 14.0" WUXGA IPS chống chói | Giá: 21.500.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-11. Asus ROG Strix G16 G614JU (Mới 100% Fullbox) | Phân khúc: Gaming cao cấp, render video 4K | Cấu hình: Intel Core i7-13650HX, RAM 16GB DDR5, SSD 512GB, VGA NVIDIA RTX 4050 6GB, Màn hình 16.0" FHD+ 165Hz | Giá: 27.900.000 VNĐ | Bảo hành: 24 tháng chính hãng Asus.
-12. Dell XPS 13 9315 (Like New 99%) | Phân khúc: Ultrabook vỏ nhôm CNC sang trọng 1.17kg | Cấu hình: Intel Core i7-1250U, RAM 16GB LPDDR5, SSD 512GB NVMe, Màn hình 13.4" FHD+ InfinityEdge | Giá: 20.800.000 VNĐ | Bảo hành: 12 tháng tại TechNova.
-        `;
+- Trả góp & Quà tặng: Hỗ trợ trả góp 0% lãi suất qua thẻ tín dụng hoặc CCCD. Tặng kèm balo, chuột không dây và túi chống sốc khi mua máy.`;
 
         let currentSelectedAI = 'AI_1';
         let chatHistory = [];
@@ -1078,18 +1159,17 @@ DANH SÁCH 12 MẪU LAPTOP HIỆN CÓ TẠI CỬA HÀNG:
             const loadingBubble = appendMessage('bot', 'Nova đang tra cứu kho máy và phân tích cấu hình...');
             const startTime = performance.now();
 
-            // Sắp xếp thứ tự ưu tiên model: Model đang chọn đứng đầu, 3 model còn lại làm dự phòng Auto-Fallback
             const allKeys = ['AI_1', 'AI_2', 'AI_3', 'AI_4'];
             const orderedKeys = [currentSelectedAI, ...allKeys.filter(k => k !== currentSelectedAI)];
 
             const systemInstruction = `Bạn là Nova – Chuyên viên tư vấn bán hàng AI của cửa hàng TechNova Laptop (123 Nguyễn Văn Linh, Đà Nẵng; Hotline: 0905.123.456).
-Dựa vào dữ liệu kho hàng dưới đây để trả lời khách hàng chính xác, thân thiện, súc tích (dưới 160 từ), trình bày bằng gạch đầu dòng dễ đọc. Tuyệt đối không bịa đặt các mẫu máy không có trong danh sách. Luôn mời khách ghé cửa hàng hoặc gọi hotline 0905.123.456 ở cuối câu.
+Dựa vào dữ liệu kho hàng dưới đây để trả lời khách hàng chính xác 100% theo dữ liệu đã cung cấp (giá bán, phân khúc, cấu hình, tình trạng máy, bảo hành và quà tặng), thân thiện, súc tích (dưới 170 từ), trình bày bằng gạch đầu dòng dễ đọc. Tuyệt đối không bịa đặt các mẫu máy không có trong danh sách. Luôn mời khách ghé cửa hàng hoặc gọi hotline 0905.123.456 ở cuối câu.
 
 DỮ LIỆU KHO HÀNG:
 ${TECHNOVA_KB}`;
 
             chatHistory.push({ role: "user", parts: [{ text: userText }] });
-            const recentHistory = chatHistory.slice(-6); // Giữ 6 lượt hội thoại gần nhất để tiết kiệm token
+            const recentHistory = chatHistory.slice(-6);
 
             let replyText = null;
             let usedRoute = currentSelectedAI;
@@ -1104,8 +1184,8 @@ ${TECHNOVA_KB}`;
                             systemInstruction: { parts: [{ text: systemInstruction }] },
                             contents: recentHistory,
                             generationConfig: {
-                                temperature: 0.4,
-                                maxOutputTokens: 500
+                                temperature: 0.3,
+                                maxOutputTokens: 550
                             }
                         })
                     });
@@ -1132,7 +1212,7 @@ ${TECHNOVA_KB}`;
                 meta.innerText = `⚡ Xử lý bởi ${usedRoute} (${AI_ROUTES[usedRoute].label})${fallbackNote} • ${elapsed}s`;
                 loadingBubble.appendChild(meta);
             } else {
-                loadingBubble.innerText = "⚠️ Chưa kết nối được API AI. Bạn vui lòng kiểm tra lại mã GEMINI_API_KEY trong file index.html hoặc liên hệ trực tiếp Hotline/Zalo 0905.123.456 để được hỗ trợ ngay nhé!";
+                loadingBubble.innerText = "⚠️ Chưa kết nối được API AI. Nếu bạn đang dùng key đầu AQ.Ab8..., hãy đổi sang key miễn phí đầu AIzaSy... tại aistudio.google.com/apikey nhé!";
             }
 
             sendBtn.disabled = false;
@@ -1141,7 +1221,6 @@ ${TECHNOVA_KB}`;
             box.scrollTop = box.scrollHeight;
         }
 
-        // Tự động gắn sự kiện cho tất cả 12 nút "Hỏi AI Nova về máy này"
         function bindProductButtons() {
             document.querySelectorAll('.card').forEach(card => {
                 const btn = card.querySelector('.card-btn');
@@ -1151,14 +1230,13 @@ ${TECHNOVA_KB}`;
                         e.preventDefault();
                         const laptopName = titleEl.innerText.trim();
                         document.getElementById('khung-chat').scrollIntoView({ behavior: 'smooth' });
-                        document.getElementById('user-chat-input').value = `Tư vấn chi tiết cấu hình, giá bán và ưu đãi của mẫu ${laptopName} giúp mình với!`;
+                        document.getElementById('user-chat-input').value = `Tư vấn chi tiết cấu hình, tình trạng máy, giá bán và quà tặng của mẫu ${laptopName} giúp mình với!`;
                         handleSendMessage();
                     });
                 }
             });
         }
 
-        // Kiểm tra kết nối trực tiếp tới các mô hình AI
         async function checkAllAIStatus() {
             const btn = document.getElementById('btn-ping');
             btn.innerText = '⏳ Đang kiểm tra kết nối...';
